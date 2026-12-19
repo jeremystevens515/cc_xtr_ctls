@@ -1,4 +1,4 @@
-# cc_pid
+# cc_xtr_ctls
 
 A supervisory PID fan controller plugin for [CoolerControl](https://gitlab.com/coolercontrol/coolercontrol).
 It reads a temperature sensor through the `coolercontrold` REST API, computes a fan duty
@@ -8,8 +8,8 @@ to a `Fixed` profile.
 ## Install
 
 ```bash
-git clone https://github.com/<you>/cc_pid.git
-cd cc_pid
+git clone https://github.com/<you>/cc_xtr_ctls.git
+cd cc_xtr_ctls
 sudo ./install.sh
 ```
 
@@ -22,7 +22,7 @@ Requirements: CoolerControl with plugin support, Python 3, `requests`
 ## API token
 
 Create an access token in CoolerControl (Access Protection → Access Tokens) and put it in
-`<plugin dir>/token` (default `/etc/cc_pid/token`, mode 600).
+`<plugin dir>/token` (default `/etc/cc_xtr_ctls/token`, mode 600).
 The installer creates the empty file and never overwrites it. The `COOLERCONTROL_TOKEN`
 environment variable also works and takes priority. The token is never stored in
 `manifest.toml`.
@@ -58,7 +58,7 @@ finite.
 
 ## Files
 
-- `cc_pid.py`: control loop
+- `cc_xtr_ctls.py`: control loop
 - `models.py`: PID controller and CoolerControl client
 - `ui/index.html`: plugin UI
 - `manifest.toml`: CoolerControl plugin manifest

@@ -195,7 +195,7 @@ class PIDController:
 #--------------------------------------------------
 #   CONFIGURATION
 #--------------------------------------------------
-TOKEN_FILE = os.environ.get("CC_PID_TOKEN_FILE", "/etc/cc_pid/token")
+TOKEN_FILE = os.environ.get("CC_XTR_CTLS_TOKEN_FILE", "/etc/cc_xtr_ctls/token")
 
 @dataclass
 class SessionConfig:

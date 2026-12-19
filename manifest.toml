@@ -1,10 +1,10 @@
 # CoolerControl Service Plugin Manifest
-id = "cc_pid"
+id = "cc_xtr_ctls"
 type = "integration"
 version = "0.2.0"
-description = "PID controller for setting fan duty based on a temperature target"
-executable = "cc_pid.py"
+description = "Adds extra fan control types to CoolerControl"
+executable = "cc_xtr_ctls.py"
 privileged = false
 # No secrets here: this file is world-readable. The API token is read from the
-# 'token' file next to cc_pid.py. To use a non-default daemon address, add:
+# 'token' file next to cc_xtr_ctls.py. To use a non-default daemon address, add:
 # envs = "COOLERCONTROL_URL=http://localhost:11987"

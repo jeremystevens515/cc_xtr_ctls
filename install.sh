@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# Install / update / remove the cc_pid CoolerControl plugin.
+# Install / update / remove the cc_xtr_ctls CoolerControl plugin.
 #
 #   sudo ./install.sh              install or update
 #   sudo ./install.sh --uninstall  remove (keeps config.json)
 #   sudo ./install.sh --purge      remove everything, including config.json
 #   --no-restart                   don't restart coolercontrold afterwards
 #
-# Overrides: PLUGIN_ID (default cc_pid), PLUGIN_ROOT (default /var/lib/coolercontrol/plugins),
+# Overrides: PLUGIN_ID (default cc_xtr_ctls), PLUGIN_ROOT (default /var/lib/coolercontrol/plugins),
 #            PLUGIN_USER (user the plugin runs as, default cc-plugin-user)
 set -euo pipefail
 
-PLUGIN_ID="${PLUGIN_ID:-cc_pid}"
+PLUGIN_ID="${PLUGIN_ID:-cc_xtr_ctls}"
 PLUGIN_ROOT="${PLUGIN_ROOT:-/var/lib/coolercontrol/plugins}"
 DEST="$PLUGIN_ROOT/$PLUGIN_ID"
 SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -44,12 +44,12 @@ if [[ $ACTION != install ]]; then
     if [[ ! -d $DEST ]]; then echo "Nothing to remove at $DEST"; exit 0; fi
     if [[ $ACTION == purge ]]; then
         rm -rf "$DEST"
-        rm -rf /etc/cc_pid
+        rm -rf /etc/cc_xtr_ctls
     else
         # keep the user's config.json and token, remove everything else
         find "$DEST" -mindepth 1 -maxdepth 1 ! -name config.json ! -name token -exec rm -rf {} +
     fi
-    echo "Removed cc_pid from $DEST"
+    echo "Removed cc_xtr_ctls from $DEST"
     restart_daemon
     exit 0
 fi
@@ -75,7 +75,7 @@ if ! python3 -c "import requests" 2>/dev/null; then
 fi
 
 install -d -m 755 "$DEST"
-install -m 755 "$SRC/cc_pid.py"     "$DEST/cc_pid.py"
+install -m 755 "$SRC/cc_xtr_ctls.py"     "$DEST/cc_xtr_ctls.py"
 install -m 644 "$SRC/models.py"     "$DEST/models.py"
 install -d -m 755 "$DEST/ui"
 install -m 644 "$SRC/ui/index.html" "$DEST/ui/index.html"
@@ -94,7 +94,7 @@ PLUGIN_USER="${PLUGIN_USER:-cc-plugin-user}"
 PLUGIN_GROUP="$(id -gn "$PLUGIN_USER" 2>/dev/null || echo root)"
 
 # API token lives outside the plugin dir: coolercontrold resets ownership of files in there
-TOKEN_DIR=/etc/cc_pid
+TOKEN_DIR=/etc/cc_xtr_ctls
 TOKEN_FILE="$TOKEN_DIR/token"
 install -d -m 750 -o root -g "$PLUGIN_GROUP" "$TOKEN_DIR"
 if [[ ! -e $TOKEN_FILE ]]; then
@@ -116,7 +116,7 @@ fi
 # Ownership: the plugin dir, ui/ and manifest.toml stay root-owned; the files below belong to the plugin user
 if id "$PLUGIN_USER" &>/dev/null; then
     chown "$PLUGIN_USER:" "$DEST/ui/index.html" \
-        "$DEST/cc_pid.py" "$DEST/models.py" "$DEST/config.json"
+        "$DEST/cc_xtr_ctls.py" "$DEST/models.py" "$DEST/config.json"
     chown root:root "$DEST/manifest.toml"
 else
     echo "WARNING: user '$PLUGIN_USER' not found; files left root-owned." >&2
@@ -128,5 +128,5 @@ if command -v restorecon &>/dev/null; then
     restorecon -R "$DEST" || true
 fi
 
-echo "Installed cc_pid to $DEST"
+echo "Installed cc_xtr_ctls to $DEST"
 restart_daemon

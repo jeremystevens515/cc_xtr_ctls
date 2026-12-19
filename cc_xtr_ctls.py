@@ -19,7 +19,7 @@ logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(message)s",
 )
-log = logging.getLogger("cc_pid")
+log = logging.getLogger("cc_xtr_ctls")
 
 log.info("Using config file: %s", CONFIG_PATH)
 
